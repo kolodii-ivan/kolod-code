@@ -2,6 +2,8 @@
 
 Portfolio of web apps built with Claude Code: https://code.ikolodiy.com
 
+![Kolod Code: scrolling the project grid, cards play their preview loops on hover](docs/media/code-ikolodiy-demo.gif)
+
 A Next.js static export (`output: "export"`) served by the `kolod-code` Cloudflare Worker
 (static assets only, no server code; see `wrangler.jsonc`).
 
@@ -17,6 +19,13 @@ npm run cf:check     # validate the Worker config and bundle (nothing uploaded)
 npm run cf:preview   # build + wrangler dev on http://localhost:8787
 npm run test:e2e     # Playwright (desktop + mobile) against a local wrangler dev of the export; E2E_BASE_URL=<url> targets a deployed host, E2E_SCREENSHOTS=<dir> saves full-page screenshots
 ```
+
+## Projects
+
+All projects live in `src/data/projects.ts`. `status` picks the section (`live`, `private` / `testing`, `soon`),
+`media` names a 960x600 poster `public/cases/<media>.webp`, and `video: true` adds a short muted loop
+`public/cases/<media>.mp4` that plays on hover (desktop) or when the card is on screen (touch). Keep loops around
+5 s, H.264, no audio, `-movflags +faststart`, under ~500 KB.
 
 ## Releases
 

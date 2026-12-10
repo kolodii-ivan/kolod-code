@@ -1,4 +1,7 @@
+import { projects } from "@/data/projects";
+
 export default function Hero() {
+  const live = projects.filter((p) => p.status === "live").length;
   return (
     <header className="relative bg-charcoal min-h-screen flex flex-col items-center justify-center px-6 text-center overflow-hidden">
       {/* Animated dot grid background */}
@@ -61,13 +64,13 @@ export default function Hero() {
         {/* Stats line */}
         <div className="mt-16 flex items-center justify-center gap-8 md:gap-12">
           <div className="text-center">
-            <div className="font-mono text-2xl md:text-3xl font-bold text-light-text">6</div>
+            <div className="font-mono text-2xl md:text-3xl font-bold text-light-text">{projects.length}</div>
             <div className="font-sans text-xs text-light-text/30 mt-1 uppercase tracking-wider">Projects</div>
           </div>
           <div className="w-px h-8 bg-light-text/10" />
           <div className="text-center">
-            <div className="font-mono text-2xl md:text-3xl font-bold text-light-text">4</div>
-            <div className="font-sans text-xs text-light-text/30 mt-1 uppercase tracking-wider">Tech Stacks</div>
+            <div className="font-mono text-2xl md:text-3xl font-bold text-light-text">{live}</div>
+            <div className="font-sans text-xs text-light-text/30 mt-1 uppercase tracking-wider">Live</div>
           </div>
           <div className="w-px h-8 bg-light-text/10" />
           <div className="text-center">
